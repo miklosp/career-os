@@ -12,6 +12,7 @@
 | Teamtailor | `{company}.teamtailor.com` (form at `/jobs/{jobId}/applications/new`) | `modes/_ats/teamtailor.md` |
 | Workable | `apply.workable.com/{subdomain}/j/{shortcode}` (form at `.../apply/`); `jobs.workable.com/view/...` is a listing, not a form | `modes/_ats/workable.md` |
 | Recruitee | `{company}.recruitee.com` (form at `/c/new`) | `modes/_ats/recruitee.md` |
+| Talentadore | `ats.talentadore.com/apply/{slug}/{token}` (form on the same page) | `modes/_ats/talentadore.md` |
 | Deel | `jobs.deel.com` (form at `/deel/job-details/{uuid}/application`) | `modes/_ats/deel.md` |
 | YC job pages | `www.ycombinator.com/companies/<co>/jobs/<id>` | `modes/_ats/yc.md` |
 | Workday | `{tenant}.wd{N}.myworkdayjobs.com` (open `/job/{slug}`, not `/details/{slug}`) | `modes/_ats/workday.md` |

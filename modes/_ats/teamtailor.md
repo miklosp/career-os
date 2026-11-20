@@ -2,7 +2,7 @@
 
 Per-ATS mechanics reference loaded by `modes/apply.md` when an application form is hosted on Teamtailor.
 
-**Host pattern:** `{company}.teamtailor.com`; the clean form URL is `https://{company}.teamtailor.com/jobs/{jobId}/applications/new`.
+**Host pattern:** `{company}.teamtailor.com`; the clean form URL is `https://{company}.teamtailor.com/jobs/{jobId}/applications/new`. Tenants also run on custom domains (Howspace #3969: `careers.howspace.com/jobs/{jobId}-{slug}`): same app, same `/applications/new` path and field ids, so use this playbook when the job URL has that shape.
 
 ## Reaching the form
 
@@ -11,7 +11,7 @@ Per-ATS mechanics reference loaded by `modes/apply.md` when an application form 
 
 ## Controls
 
-- **Multiple-choice screener questions are native radios**, not react-select: `candidate_answers_attributes_{i}_choice_{n}`, with the question text sitting in the `label[for]` of the **first** choice (e.g. "What are your gross annual salary expectations?*Required"). Select with `check --selector '[id="..."]'` and verify `.checked` - no keyboard/combobox dance. Blackwall #2386 rendered notice period, currency, and a **78-option country list** this way; a country radio list means the whole set is in the DOM at load, so match the label by name rather than trusting choice-number ordering (it is not alphabetical throughout).
+- **Multiple-choice screener questions are native radios**, not react-select: `candidate_answers_attributes_{i}_choice_{n}`, with the question text sitting in the `label[for]` of the **first** choice (e.g. "What are your gross annual salary expectations?*Required"). Select with `check --selector '[id="..."]'` and verify `.checked` - no keyboard/combobox dance. Blackwall #2386 rendered notice period, currency, and a **78-option country list** this way; a country radio list means the whole set is in the DOM at load, so match the label by name rather than trusting choice-number ordering (it is not alphabetical throughout). Some tenants (Howspace #3969) label each choice with its own text only; read the question from the enclosing `fieldset` `innerText`. Multi-select questions are checkboxes with a plural id, `candidate_answers_attributes_{i}_choices_{n}`.
 - **Per-job custom/screener questions** live at `candidate_answers_attributes_{i}_text` (name `candidate[answers_attributes][{i}][text]`), with sibling hidden `question_id` / `picked_question_id`. This is where a JD's hidden-word attention filter lands (nPlan #2067: "What word shows that you read our job description thoroughly?" -> `crane`). Enumerate them - `snapshot -i` shows unlabeled textboxes, so read labels via `eval` over `f.labels` / `aria-label`.
 
 ## Verification
@@ -27,8 +27,8 @@ Per-ATS mechanics reference loaded by `modes/apply.md` when an application form 
 ## Session and uploads
 
 - **File upload stays candidate-manual** (cmux has no upload command) - hand over the CV PDF path.
-- **Surface can close between turns** across a long review gap; `cmux browser surface:N eval` then returns `Error: Surface is not a browser` / `Missing or invalid surface_id`. Re-open with `cmux --json browser open` and re-fill from scratch - fills do not survive a lost surface.
-- **Ghostex path uploads work:** `agent-browser --session gx-apply --cdp 9334 upload '#candidate_resume_remote_url' <pdf>`. Teamtailor uploads the file remotely and clears the input, so `files.length` reads `0` afterwards. Verify by the filename text rendered next to "Upload CV" instead.
+- **Surface can close between turns** across a long review gap; `cmux browser surface:N eval` then returns `Error: Surface is not a browser` / `Missing or invalid surface_id`. Re-open with `cmux --json browser open` and re-fill from scratch - fills do not survive a lost surface. The Ghostex path loses tabs the same way (Howspace #3969, 9-day gap: the filled tab was gone, an older blank tab of the same form remained); re-run `tab list`, pick the form tab, and re-fill and re-upload.
+- **Ghostex path uploads work:** `agent-browser --session gx-apply-{NUM} --cdp 9334 upload '#candidate_resume_remote_url' <pdf>`. Teamtailor uploads the file remotely and clears the input, so `files.length` reads `0` afterwards. Verify by the filename text rendered next to "Upload CV" instead.
 
 ## After submit
 
