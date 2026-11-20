@@ -97,3 +97,9 @@ test("prep-jds: report but no tracker row is done; JD with no report and no row 
   assert.equal(b.done, 0);
   assert.deepEqual(b.deferred.map((d) => d.status), ["orphan"]);
 });
+
+test("an Expired row's URL is re-fetched instead of deduped", () => {
+  // Unknown host: the bypass is proven by reaching resolveHandler, no network.
+  const out = JSON.parse(run(scratchUser({ status: "Expired" }), "lib/fetch-jd.mjs", [INPUT_URL]).trim().split("\n").at(-1));
+  assert.equal(out.status, "unknown-host");
+});

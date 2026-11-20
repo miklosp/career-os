@@ -401,8 +401,10 @@
       "match": "\\.icims\\.com",
       "matchType": "regex",
       "handler": "xh",
-      "params": {},
-      "note": "iCIMS ATS — schema.org JobPosting JSON-LD embedded on posting page, generic xh handler works",
+      "params": {
+        "query": "in_iframe=1"
+      },
+      "note": "iCIMS ATS — schema.org JobPosting JSON-LD served only with in_iframe=1, generic xh handler",
       "source": "learned",
       "added": "2026-07-21"
     },
@@ -755,6 +757,492 @@
       "note": "careers listing fronting Greenhouse board; listing id == gh job id",
       "source": "learned",
       "added": "2026-10-12"
+    },
+    {
+      "match": "career.instabee.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Instabee Teamtailor custom domain",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.metrologic.group",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "job.lumapps.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.benifex.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Benifex Teamtailor custom domain",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "ats.talentadore.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "TalentAdore ATS; server-rendered JobPosting JSON-LD",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "www.jobposting.pro",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "jobposting.pro aggregator (FR); static HTML with full JobPosting JSON-LD; no auth",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "career.qurrent.se",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor (Qurrent)",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "www.lucanet.com",
+      "matchType": "host",
+      "handler": "greenhouse",
+      "params": {
+        "org": "lucanetgroup"
+      },
+      "note": "custom domain fronting Greenhouse (gh_jid)",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "jobs.bookingexperts.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.adobe.com",
+      "matchType": "host",
+      "handler": "phenom",
+      "params": {},
+      "note": "Adobe Phenom People careers site; full posting in embedded phApp.ddo JSON (no JobPosting JSON-LD); phenom handler in fetch-jd.mjs",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "jobs.veralto.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {
+        "ats": "phenom",
+        "extraction": "jsonld"
+      },
+      "note": "Phenom People career site (Veralto); full JobPosting JSON-LD in static HTML",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "jobs.iqvia.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {
+        "ats": "phenom",
+        "extraction": "jsonld"
+      },
+      "note": "IQVIA careers (Phenom-style); full JobPosting JSON-LD in static HTML; /jobs/ redirects to /en/jobs/",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.detectify.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Detectify Teamtailor custom domain",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "career.alfalaval.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {
+        "ats": "clinch",
+        "extraction": "jsonld",
+        "schema": "JobPosting"
+      },
+      "note": "Clinch ATS (_clinch_session cookie) on custom domain. Full JobPosting JSON-LD in static HTML; xh GET works. URL: /jobs/{slug}-{uuid}.",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "career.allgon.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.keg.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Keystone Education Group careers site on Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "www.mozilla.org",
+      "matchType": "host",
+      "handler": "greenhouse",
+      "params": {
+        "org": "mozilla"
+      },
+      "note": "careers listing fronting Greenhouse board; listing id == gh job id",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "jobs.ericsson.com",
+      "matchType": "host",
+      "handler": "eightfold",
+      "params": {
+        "domain": "ericsson.com",
+        "company": "Ericsson"
+      },
+      "note": "Eightfold career site; PCSX position_details API",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.shine.co",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.blackrock.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {
+        "ats": "phenom",
+        "extraction": "jsonld"
+      },
+      "note": "BlackRock Phenom-style careers site; full JobPosting JSON-LD in static HTML",
+      "source": "learned",
+      "added": "2026-10-26"
+    },
+    {
+      "match": "careers.tradera.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Tradera Teamtailor custom domain",
+      "source": "learned",
+      "added": "2026-10-28"
+    },
+    {
+      "match": "careers.nshift.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor",
+      "source": "learned",
+      "added": "2026-10-30"
+    },
+    {
+      "match": "jobs.bokio.se",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Bokio Teamtailor career site",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "tmf.avature.net",
+      "matchType": "host",
+      "handler": "avature",
+      "params": {},
+      "note": "Avature ATS (TMF Careers Marketplace); ApplicationMethods?jobId=N and JobDetail/?jobId=N",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.smartphotonics.nl",
+      "matchType": "host",
+      "handler": "recruitee",
+      "params": {
+        "tenant": "smartphotonicsbv"
+      },
+      "note": "SMART Photonics custom domain fronting Recruitee tenant smartphotonicsbv",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.versuni.com",
+      "matchType": "host",
+      "handler": "phenom",
+      "params": {},
+      "note": "Versuni Phenom People careers site; phApp.ddo payload",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "teleperformance.thriveapp.ly",
+      "matchType": "host",
+      "handler": "firecrawl",
+      "params": {
+        "company": "Teleperformance"
+      },
+      "note": "ThriveTRM/ThriveApply React SPA (xh returns empty shell, no JSON-LD). Firecrawl renders full JD; /job/{id}. Other tenants: *.thriveapp.ly, add per-tenant company param.",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.blinqx.ai",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Blinqx careers page on Teamtailor; JobPosting JSON-LD in static HTML (path /jobs/{id}-{slug}, 301 to trailing slash)",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.fishbrain.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Fishbrain Teamtailor custom domain",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "jobs.stationf.co",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "Station F job board (WTTJ-powered); server-rendered JobPosting JSON-LD",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.groweo.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "custom domain fronting Teamtailor (JSON-LD)",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "dovalue-spa.contactrh.com",
+      "matchType": "host",
+      "handler": "firecrawl",
+      "params": {
+        "company": "doValue"
+      },
+      "note": "ContactRH career portal for doValue Greece (Altamira); 302s to SuccessFactors sfcareer SPA (career012.successfactors.eu), Firecrawl renders full JD. First heading is generic 'Επαγγελματικές Ευκαιρίες (reqId)', so role must be fixed from the JD body.",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "mycareer.jobcloud.ch",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "d.vinci portal (JobCloud). Only /en/jobs/{id} carries JobPosting JSON-LD; the /en/p/{source}/jobs/{id}/intro apply-method URL does not, so rewrite to /en/jobs/{id} before fetching (handler cannot rewrite).",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "sii-group.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "SII careers pages embed schema.org JobPosting JSON-LD (static HTML)",
+      "source": "learned",
+      "added": "2026-11-10"
+    },
+    {
+      "match": "careers.scrl.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "career.iplschoeller.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.viaplaygroup.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.smile2impress.com",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "karriar.poolia.se",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "karriar.biner.se",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Teamtailor career site on custom domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.sasgroup.net",
+      "matchType": "host",
+      "handler": "successfactors_csb",
+      "params": {},
+      "note": "SAP SuccessFactors Career Site Builder, custom vanity domain",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "blp.digital",
+      "matchType": "host",
+      "handler": "ashby",
+      "params": {
+        "org": "blp-digital",
+        "id_param": "ashby_jid"
+      },
+      "note": "Careers page embeds Ashby board; ?ashby_jid={uuid}",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "preply.com",
+      "matchType": "host",
+      "handler": "ashby",
+      "params": {
+        "org": "preply",
+        "id_param": "ashby_jid"
+      },
+      "note": "Careers page embeds Ashby board; ?ashby_jid={uuid}",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.oneocean.com",
+      "matchType": "host",
+      "handler": "pinpoint",
+      "params": {},
+      "note": "custom domain fronting Pinpoint (postings.json on same host)",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "www.gamblingcareers.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {
+        "ats": "smartjobboard",
+        "extraction": "jsonld",
+        "schema": "JobPosting"
+      },
+      "note": "GamblingCareers.com (SmartJobBoard) iGaming aggregator. Full JobPosting JSON-LD in static HTML; URL 301s to a trailing slash. hiringOrganization.name = employer. Apply link is /application-redirect/?listing_id={id} (JS redirect, employer ATS URL not in page). No auth.",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "panthr.traffit.com",
+      "matchType": "host",
+      "handler": "traffit",
+      "params": {},
+      "note": "Traffit ATS (agency tenant, client unnamed); form URL /public/form/a/{hash} resolves to /public/an/{hash}",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "seteuropa.talentclue.com",
+      "matchType": "host",
+      "handler": "talentclue",
+      "params": {},
+      "note": "Talentclue (agency ATS) tenant; server-rendered HTML",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "jobs.nkt.com",
+      "matchType": "host",
+      "handler": "successfactors_rmk",
+      "params": {},
+      "note": "SAP SuccessFactors RMK template (feedId URLs); same itemprop + joblayouttoken-label markup as other RMK hosts",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.dentsplysirona.com",
+      "matchType": "host",
+      "handler": "successfactors_rmk",
+      "params": {},
+      "note": "SAP SuccessFactors RMK template (feedId URLs); no joblayouttoken sidebar, company via hiringOrganization meta",
+      "source": "learned",
+      "added": "2026-11-18"
+    },
+    {
+      "match": "careers.backlight.co",
+      "matchType": "host",
+      "handler": "teamtailor",
+      "params": {},
+      "note": "Backlight careers page on Teamtailor",
+      "source": "learned",
+      "added": "2026-11-20"
     }
   ]
 }
