@@ -15,6 +15,6 @@ Starter user data (CV, profile, portals, story bank, notes, aliases, empty track
 
 ### states.yml
 
-Defines the canonical application states (`Fetched`, `Skipped-Location`, `Evaluated`, `Applied`, `Responded`, `Interview`, `Offer`, `Rejected`, `Discarded`, `SKIP`) with aliases. All pipeline scripts validate statuses against this file.
+Defines the canonical application states (`Fetched`, `Skipped-Location`, `Evaluated`, `Applied`, `Responded`, `Interview`, `Offer`, `Rejected`, `Discarded`, `Expired`, `SKIP`) with aliases. All pipeline scripts validate statuses against this file.
 
 **Do not rename states** — the dashboard and all scripts depend on these IDs. Add aliases if you encounter new variants that should map to an existing state.

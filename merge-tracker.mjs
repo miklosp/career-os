@@ -58,6 +58,7 @@ const CANONICAL_STATES = [
   "Offer",
   "Rejected",
   "Discarded",
+  "Expired",
   "SKIP",
 ];
 
@@ -92,7 +93,8 @@ function validateStatus(status) {
     rechazada: "Rejected",
     descartado: "Discarded",
     descartada: "Discarded",
-    cerrada: "Discarded",
+    cerrada: "Expired",
+    closed: "Expired",
     cancelada: "Discarded",
     "no aplicar": "SKIP",
     no_aplicar: "SKIP",

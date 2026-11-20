@@ -1,10 +1,20 @@
 # Mode: scan — Portal Scanner (Offer Discovery)
 
-Discovers new job postings, filters by title, dedups against `user/data/scan-history.db`, and emits `DISPATCH_URLS=[...]` so the session can feed them into the auto-pipeline flow (prep script → batched eval agents).
+Re-checks the liveness of postings already in the pipeline, discovers new job postings, filters by title, dedups against `user/data/scan-history.db`, and emits `DISPATCH_URLS=[...]` so the session can feed them into the auto-pipeline flow (prep script → batched eval agents).
 
 Levels 1 (ATS APIs), 2 (LinkedIn via JobSpy), 2f (Remote PM Jobs), and 2g (Platsbanken) run **entirely inside `node scan.mjs`** — zero LLM tokens, free (no paid vendor). There is no agent-executed discovery level. Implementation internals (the JobSpy subprocess, the optional Voyager ATS resolver, LinkedIn filter-code derivation, the Remote PM Jobs MCP/JSON-RPC calls, the Platsbanken JobSearch API mapping, rate-limit rationale, the `scan-history.db` schema) live in the script banners — `scan.mjs`, `lib/scan-linkedin.mjs`, `lib/scan-jobspy.py`, `lib/li-voyager.mjs`, `lib/scan-remotepmjobs.mjs`, `lib/scan-platsbanken.mjs` — not here.
 
 Per-source detail - why each source was chosen, its quirks and failure modes, and the list of sources evaluated and **rejected** (do not re-propose them) - lives in `modes/_scan-sources.md`. Read it before proposing a new source.
+
+## Pipeline liveness
+
+Before discovery, `scan.mjs` runs `lib/check-liveness.mjs` (zero-token, also runnable standalone) over every open `user/data/applications.md` row: it re-checks the row's posting URL (report `**URL:**`, else the JD file's) through the same per-ATS handlers `lib/fetch-jd.mjs` uses. Only a definite closed verdict (ATS API flag, missing from the board, HTTP 404/410, LinkedIn Voyager CLOSED) acts:
+
+- `Fetched` / `Evaluated` + closed → Status `Expired`, Notes gets `posting closed YYYY-MM-DD`.
+- `Expired` row whose exact URL is listed live on a Level 1 board again → re-dispatched (`Reopened` in the summary); `fetch-jd.mjs` reopens the same row as `Fetched` (Notes `reopened YYYY-MM-DD`) for a fresh score.
+- `Applied` / `Responded` / `Interview` + closed → listed under `Closed postings` only; status untouched (a closed posting is not a rejection).
+
+Hosts with no handler, Firecrawl-backed handlers, and fetch errors are counted as `Not checked`, never acted on. Teaching a host to `lib/ats-registry.json` (`modes/_fetch.md`) makes it checkable on the next run.
 
 ## Configuration
 
@@ -24,7 +34,7 @@ Earlier versions used a wrapping subagent. That pattern fails because there is n
    node scan.mjs > /tmp/career-ops-scan.log 2>&1
    ```
 
-   This runs every level zero-token: fetch ATS feeds + LinkedIn (JobSpy) + aggregator feeds, apply the title filter, dedup against `user/data/scan-history.db` (auto-created, auto-migrates the legacy `.tsv`), write new rows, prefetch LinkedIn JDs into `user/data/jds/` + `Fetched` rows in `user/data/applications.md`. The employer ATS URL is resolved at scan time only when `LINKEDIN_LI_AT` + `LINKEDIN_JSESSIONID` are in `.env` (the free authenticated Voyager path); otherwise the LinkedIn URL is stored and ATS resolution defers to apply-time.
+   This runs every level zero-token: re-check pipeline liveness, fetch ATS feeds + LinkedIn (JobSpy) + aggregator feeds, apply the title filter, dedup against `user/data/scan-history.db` (auto-created, auto-migrates the legacy `.tsv`), write new rows, prefetch LinkedIn JDs into `user/data/jds/` + `Fetched` rows in `user/data/applications.md`. The employer ATS URL is resolved at scan time only when `LINKEDIN_LI_AT` + `LINKEDIN_JSESSIONID` are in `.env` (the free authenticated Voyager path); otherwise the LinkedIn URL is stored and ATS resolution defers to apply-time.
 
    End signal: process exit (notified automatically by the harness). The script always prints the per-level summary first, then `SCAN_FATAL=...` (if any), then `DISPATCH_URLS=[...]` (when non-empty and not `--dry-run`).
 
@@ -33,6 +43,7 @@ Earlier versions used a wrapping subagent. That pattern fails because there is n
    ```bash
    grep -E "^(DISPATCH_URLS=|SCAN_FATAL=)" /tmp/career-ops-scan.log
    tail -40 /tmp/career-ops-scan.log   # per-level summary for the user
+   sed -n '/^Closed postings:/,/^$/p' /tmp/career-ops-scan.log   # liveness changes
    ```
 
    Avoid `cat`-ing the full log — the per-URL listing can be hundreds of lines.

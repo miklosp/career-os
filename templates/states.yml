@@ -57,9 +57,15 @@ states:
 
   - id: discarded
     label: Discarded
-    aliases: [descartado, descartada, cerrada, cancelada]
-    description: Discarded by candidate or offer closed
+    aliases: [descartado, descartada, cancelada]
+    description: Discarded by candidate
     dashboard_group: discarded
+
+  - id: expired
+    label: Expired
+    aliases: [closed, cerrada]
+    description: Posting closed before applying; reopened as Fetched if its URL is seen live again
+    dashboard_group: expired
 
   - id: skip
     label: SKIP
@@ -71,7 +77,7 @@ states:
 #   | Applied Date | Channel | Furthest Stage | Rejection Reason |
 # Applied Date is YYYY-MM-DD; Rejection Reason is free text. Empty = not
 # recorded. Furthest Stage only moves forward — a terminal status (Rejected,
-# Discarded) never clears it. Stage order below is furthest-last.
+# Discarded, Expired) never clears it. Stage order below is furthest-last.
 outcome:
   channel: [cold-ats, referral, recruiter, exec-search, outreach]
   furthest_stage: [none, screen, assessment, hm, panel, final, offer]

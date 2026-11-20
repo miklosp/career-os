@@ -194,7 +194,7 @@ var sortCycle = []string{sortScore, sortDate, sortCompany, sortStatus}
 var statusOptions = []string{"Evaluated", "Applied", "Responded", "Interview", "Offer", "Rejected", "Discarded", "SKIP"}
 
 // statusGroupOrder defines display order for grouped view.
-var statusGroupOrder = []string{"interview", "offer", "responded", "applied", "evaluated", "fetched", "skipped-location", "skip", "rejected", "discarded"}
+var statusGroupOrder = []string{"interview", "offer", "responded", "applied", "evaluated", "fetched", "skipped-location", "skip", "rejected", "discarded", "expired"}
 
 // Bulk-prune threshold bounds. The modal opens at the default cutoff and the
 // user can nudge it within these bounds before confirming. The threshold is
@@ -1564,6 +1564,7 @@ func (m PipelineModel) statusColorMap() map[string]lipgloss.Color {
 		"skip":             m.theme.Red,
 		"rejected":         m.theme.Subtext,
 		"discarded":        m.theme.Subtext,
+		"expired":          m.theme.Subtext,
 	}
 }
 
@@ -1628,6 +1629,8 @@ func statusLabel(norm string) string {
 		return "Rejected"
 	case "discarded":
 		return "Discarded"
+	case "expired":
+		return "Expired"
 	default:
 		return norm
 	}

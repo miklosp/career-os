@@ -43,6 +43,14 @@
  *                -- added | skipped_title | skipped_dup | skipped_expired
  *   );
  *
+ * Liveness level: before discovery, lib/check-liveness.mjs re-checks every
+ * open applications.md row (Fetched/Evaluated/Applied/Responded/Interview)
+ * against its ATS; closed Fetched/Evaluated rows become Expired. An Expired
+ * row's exact URL seen live on a Level-1 board is re-dispatched (fetch-jd
+ * reopens the row as Fetched). Runs
+ * first so it never re-checks rows this scan is about to add. `--company`
+ * and `--dry-run` apply to it too.
+ *
  * Degraded-LinkedIn contract: if the LinkedIn level (lib/scan-linkedin.mjs)
  * cannot run JobSpy (no `uv` on PATH, or python-jobspy not installable),
  * this script prints a single line
@@ -75,6 +83,8 @@ import {
   recordOffers,
 } from "./lib/scan-history.mjs";
 import { isBanned } from "./lib/ban-list.mjs";
+import { runLivenessCheck, printLivenessSummary, expiredUrlKeys } from "./lib/check-liveness.mjs";
+import { urlKey } from "./lib/fetch-jd.mjs";
 import { APPLICATIONS_FILE, CONFIG_DIR, DATA_DIR, JDS_DIR, SCAN_HISTORY_DB } from "./lib/paths.mjs";
 const parseYaml = yaml.load;
 
@@ -596,6 +606,12 @@ async function main() {
   );
   if (dryRun) console.log("(dry run — no files will be written)\n");
 
+  // 2b. Liveness of the open pipeline (writes applications.md unless dry run).
+  // Expired keys are read first so a row closed by this sweep is not
+  // reopened in the same run.
+  const expiredKeys = expiredUrlKeys();
+  const liveness = await runLivenessCheck({ dryRun, company: filterCompany });
+
   // 3. Open DB + load dedup sets
   const db = openScanHistoryDb({ dryRun });
   const seenUrls = loadSeenUrls(db);
@@ -608,6 +624,7 @@ async function main() {
   let totalTierSkipped = 0;
   let totalDupes = 0;
   const newOffers = [];
+  const reopened = [];
   const errors = [];
 
   const tasks = targets.map((company) => async () => {
@@ -630,6 +647,13 @@ async function main() {
         }
         if (isBanned({ url: job.url, company: job.company })) {
           bannedSkipped++;
+          continue;
+        }
+        // An Expired row's exact URL live on the board again: re-dispatch;
+        // fetch-jd reopens the same tracker row as Fetched.
+        if (expiredKeys.has(urlKey(job.url))) {
+          expiredKeys.delete(urlKey(job.url));
+          reopened.push(job);
           continue;
         }
         if (seenUrls.has(job.url)) {
@@ -759,6 +783,7 @@ async function main() {
   console.log(`Duplicates:            ${totalDupes} skipped`);
   console.log(`Banned skipped:        ${bannedSkipped}`);
   console.log(`New offers added:      ${newOffers.length}`);
+  console.log(`Reopened (Expired):    ${reopened.length}`);
 
   if (errors.length > 0) {
     console.log(`\nErrors (${errors.length}):`);
@@ -818,10 +843,14 @@ async function main() {
     console.log(`  Prefetched JDs:      ${pbStats.prefetched}`);
   }
 
+  console.log("");
+  printLivenessSummary(liveness, { dryRun });
+
   // Backstop: nothing banned reaches DISPATCH_URLS even if an upstream
   // (LinkedIn/aggregator) helper missed it.
   const dispatchUrls = [
     ...newOffers.map((o) => o.url),
+    ...reopened.map((o) => o.url),
     ...linkedinUrls,
     ...pmUrls,
     ...pbUrls,
@@ -831,6 +860,12 @@ async function main() {
     console.log("\nNew offers (Level 1 ATS APIs):");
     for (const o of newOffers) {
       console.log(`  + ${o.company} | ${o.title} | ${o.location || "N/A"}`);
+    }
+  }
+  if (reopened.length > 0) {
+    console.log("\nReopened (Expired row's URL live again → re-dispatched):");
+    for (const o of reopened) {
+      console.log(`  ↻ ${o.company} | ${o.title} | ${o.url}`);
     }
   }
   if (linkedinUrls.length > 0) {

@@ -140,6 +140,6 @@ In applications.md score comes before status; `merge-tracker.mjs` handles the sw
 
 ### Canonical states
 
-`Fetched` (JD saved, awaiting gate+score) · `Skipped-Location` (gate skip; Notes = `<rule-id>: "<evidence>"`) · `Evaluated` (report done) · `Applied` · `Responded` · `Interview` · `Offer` · `Rejected` · `Discarded` (candidate dropped / offer closed) · `SKIP` (manual don't-apply).
+`Fetched` (JD saved, awaiting gate+score) · `Skipped-Location` (gate skip; Notes = `<rule-id>: "<evidence>"`) · `Evaluated` (report done) · `Applied` · `Responded` · `Interview` · `Offer` · `Rejected` · `Discarded` (candidate dropped) · `Expired` (posting closed before applying; reopens to `Fetched` when its URL is seen live again) · `SKIP` (manual don't-apply).
 
 Status field: no `**bold**`, no dates (use date column), no extra text (use notes column).

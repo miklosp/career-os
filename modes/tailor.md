@@ -33,7 +33,7 @@ Gate before doing any work:
 
 - **No report** → stop. This mode tailors against an evaluation; there is none.
   Point the user at the eval pipeline: `/career-ops {url}`.
-- **Status `Applied` / `Discarded` / `SKIP`** → surface it and stop, unless the
+- **Status `Applied` / `Discarded` / `Expired` / `SKIP`** → surface it and stop, unless the
   user explicitly overrides ("do it anyway").
 - **Score below 4.0/5** → per CLAUDE.md Ethical Use, recommend against applying
   and say why. Proceed only on a stated override.

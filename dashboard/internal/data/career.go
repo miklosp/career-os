@@ -681,7 +681,7 @@ func ComputeMetrics(apps []model.CareerApplication) model.PipelineMetrics {
 		if app.HasPDF {
 			m.WithPDF++
 		}
-		if status != "skip" && status != "rejected" && status != "discarded" {
+		if status != "skip" && status != "rejected" && status != "discarded" && status != "expired" {
 			m.Actionable++
 		}
 	}
@@ -722,7 +722,9 @@ func NormalizeStatus(raw string) string {
 		return "applied"
 	case strings.Contains(s, "rejected") || strings.Contains(s, "rechazado") || s == "rechazada":
 		return "rejected"
-	case strings.Contains(s, "discarded") || strings.Contains(s, "descartado") || s == "descartada" || s == "cerrada" || s == "cancelada" ||
+	case strings.Contains(s, "expired") || s == "closed" || s == "cerrada":
+		return "expired"
+	case strings.Contains(s, "discarded") || strings.Contains(s, "descartado") || s == "descartada" || s == "cancelada" ||
 		strings.HasPrefix(s, "duplicado") || strings.HasPrefix(s, "dup"):
 		return "discarded"
 	case strings.Contains(s, "evaluated") || strings.Contains(s, "evaluada") || s == "condicional" || s == "hold" || s == "monitor" || s == "evaluar" || s == "verificar":
@@ -901,8 +903,10 @@ func StatusPriority(status string) int {
 		return 8
 	case "discarded":
 		return 9
-	default:
+	case "expired":
 		return 10
+	default:
+		return 11
 	}
 }
 
@@ -915,6 +919,7 @@ var pruneProtectedStatuses = map[string]bool{
 	"offer":     true,
 	"rejected":  true,
 	"discarded": true,
+	"expired":   true,
 	"skip":      true,
 }
 
@@ -960,7 +965,7 @@ func ComputeProgressMetrics(apps []model.CareerApplication) model.ProgressMetric
 		if norm == "offer" {
 			pm.TotalOffers++
 		}
-		if norm != "skip" && norm != "rejected" && norm != "discarded" {
+		if norm != "skip" && norm != "rejected" && norm != "discarded" && norm != "expired" {
 			pm.ActiveApps++
 		}
 	}
