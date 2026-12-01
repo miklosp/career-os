@@ -1243,6 +1243,46 @@
       "note": "Backlight careers page on Teamtailor",
       "source": "learned",
       "added": "2026-11-20"
+    },
+    {
+      "match": "www.getyourguide.careers",
+      "matchType": "host",
+      "handler": "ashby",
+      "params": {
+        "org": "getyourguide"
+      },
+      "note": "custom domain fronting Ashby (ashby_jid param)",
+      "source": "learned",
+      "added": "2026-12-01"
+    },
+    {
+      "match": "careers.scopely.com",
+      "matchType": "host",
+      "handler": "phenom",
+      "params": {},
+      "note": "Scopely careers: Phenom People site (phApp.ddo)",
+      "source": "learned",
+      "added": "2026-12-01"
+    },
+    {
+      "match": "careers.toasttab.com",
+      "matchType": "host",
+      "handler": "greenhouse",
+      "params": {
+        "org": "toast"
+      },
+      "note": "Toast careers site fronting Greenhouse board; ?gh_jid={id}",
+      "source": "learned",
+      "added": "2026-12-01"
+    },
+    {
+      "match": "careers.evokeplc.com",
+      "matchType": "host",
+      "handler": "xh",
+      "params": {},
+      "note": "Evoke plc careers (Next.js); server-rendered JobPosting JSON-LD",
+      "source": "learned",
+      "added": "2026-12-01"
     }
   ]
 }

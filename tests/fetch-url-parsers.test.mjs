@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseGoogleCareersUrl, parseOnlyfyUrl } from "../lib/fetch-jd.mjs";
+import {
+  parseGoogleCareersUrl, parseOnlyfyUrl, parseTeamtailorUrl, parseAshbyUrl,
+} from "../lib/fetch-jd.mjs";
 
 test("google careers: old and new URL shapes yield the same id", () => {
   const want = { idSlug: "79578135783187142-senior-product-manager", id: "79578135783187142" };
@@ -33,4 +35,29 @@ test("onlyfy: job page, apply form and iframe body yield tenant + handle", () =>
 test("onlyfy: tenant root and non-onlyfy hosts don't match", () => {
   assert.equal(parseOnlyfyUrl("https://sovendus.onlyfy.jobs/"), null);
   assert.equal(parseOnlyfyUrl("https://example.com/en/job/ao0dcw64yxvpcn2k23lq3qafutjns1"), null);
+});
+
+test("teamtailor: tenant host, locale path and custom career domains yield the job slug", () => {
+  for (const [url, slug] of [
+    ["https://acme.teamtailor.com/jobs/8772415-head-of-product", "8772415-head-of-product"],
+    ["https://schibsted.teamtailor.com/sv/jobs/8772415-head-of-product-svenska-dagbladet", "8772415-head-of-product-svenska-dagbladet"],
+    ["https://careers.paligo.net/jobs/8761733-senior-product-manager-nexus", "8761733-senior-product-manager-nexus"],
+    ["https://careers.pasqal.com/fr/jobs/8813446-senior-product-manager-energy-x-f-m", "8813446-senior-product-manager-energy-x-f-m"],
+  ]) assert.equal(parseTeamtailorUrl(url)?.slug, slug, url);
+});
+
+test("teamtailor: non-Teamtailor job paths don't match", () => {
+  assert.equal(parseTeamtailorUrl("https://careers.evokeplc.com/en/jobs/42055/senior-product-manager"), null);
+  assert.equal(parseTeamtailorUrl("https://careers.google.com/jobs/results/79578135783187142-senior-product-manager"), null);
+  assert.equal(parseTeamtailorUrl("https://careers.se.com/jobs/139683?lang=en-us"), null);
+  assert.equal(parseTeamtailorUrl("https://dswiss.careers.hibob.com/jobs/68294194-c573-4630-9cc8-d07304e7422e"), null);
+  assert.equal(parseTeamtailorUrl("https://talent.sage.hr/jobs/52603971-e8d3-4d94-b859-9b9792c6d0fa/Linkedin"), null);
+});
+
+test("ashby: path id and ashby_jid query on the board yield org + id", () => {
+  const id = "17be72a3-184d-4abc-aa2f-3bb717719249";
+  assert.deepEqual(parseAshbyUrl(`https://jobs.ashbyhq.com/APEXX/${id}`), { org: "APEXX", id });
+  assert.deepEqual(parseAshbyUrl(`https://jobs.ashbyhq.com/APEXX?ashby_jid=${id}`), { org: "APEXX", id });
+  assert.deepEqual(parseAshbyUrl(`https://jobs.ashbyhq.com/APEXX/?utm_source=x&ashby_jid=${id}`), { org: "APEXX", id });
+  assert.equal(parseAshbyUrl(`https://www.getyourguide.careers/?ashby_jid=${id}`), null);
 });
