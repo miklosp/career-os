@@ -302,7 +302,7 @@ consistent across `user/data/jds/`, `applications.md`, and `user/data/reports/`.
 
 ## Step 6 — Hand off
 
-Return the `NUM` and `user/data/jds/{NUM}-...md` path to the caller. The solo-agent
+Return the `NUM` and `user/data/jds/{NUM}-...md` path to the caller. The fallback-agent
 flow (`modes/auto-pipeline.md`) continues with the location gate next.
 
 ## Failure handling

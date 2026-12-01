@@ -40,7 +40,7 @@ Chunk `ready` into groups of **4** in queue order (last group may be
 smaller). One background agent per group, `model: "sonnet"` (scoring
 quality is fine on Sonnet, and Sonnet keeps the batch cheap against the
 rate limit), **≤ 3 concurrent** — queue remaining chunks as agents
-finish. Phase 3 solo agents share the same cap, after the batches.
+finish. Phase 3 fallback agents share the same cap, after the batches.
 
 ```
 Agent(
@@ -56,11 +56,22 @@ Agent(
 Path references only — never inline mode-file or JD content into the
 prompt.
 
-## Phase 3 — Deferred URLs: solo fallback agents
+## Phase 3 — Deferred URLs: batched fallback agents
 
-One background agent per `deferred` entry (`model: "sonnet"`), following
-the solo-agent flow below. This is the only path that ever loads
-`modes/_fetch.md`.
+Chunk `deferred` into groups of **3–4** URLs, one background agent per
+group (`model: "sonnet"`), following the fallback-agent flow below for
+each URL in turn. This is the only path that ever loads `modes/_fetch.md`.
+
+```
+Agent(
+  subagent_type="general-purpose",
+  model="sonnet",
+  prompt="Follow the fallback-agent flow in modes/auto-pipeline.md for
+    these deferred URLs: {url}, {url}, {url}. Each URL is an independent,
+    sealed evaluation.",
+  description="career-ops fallback {hosts}"
+)
+```
 
 ## Batch-agent flow
 
@@ -92,7 +103,11 @@ disk.
    `skipped-location`). Never run `merge-tracker.mjs` /
    `dedup-tracker.mjs`.
 
-## Solo-agent flow (deferred URLs only)
+## Fallback-agent flow (deferred URLs only)
+
+Run steps 1–3 for each URL in the group, one URL at a time. Load
+`modes/_fetch.md` / `modes/_location-gate.md` / `modes/_eval.md` once per
+agent, on first need.
 
 1. **Fetch** — `node lib/fetch-jd.mjs "{url}"`, branch on `status`:
    - `unknown-host` / `error` — load `modes/_fetch.md` and follow it.

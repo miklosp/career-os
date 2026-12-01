@@ -70,7 +70,7 @@ After determining the mode, load the necessary files before executing:
 
 For `auto-pipeline`, the orchestrator reads `modes/auto-pipeline.md`, runs `lib/prep-jds.mjs` inline (zero tokens — fetch + deterministic gate for every URL), chunks the `ready` queue into groups of 4, and spawns one background agent per chunk with **`model: "sonnet"`**, ≤ 3 concurrent. Each agent pulls its whole context in one `lib/eval-context.mjs` call, then reads `modes/_eval.md` once (plus `modes/_location-gate.md` only when a JD is flagged `needs-llm`) and scores each JD as a sealed, independent evaluation. Mode files are **not** inlined into the agent prompt.
 
-`deferred` URLs (`unknown-host` / `error` / orphaned rows) get one solo background agent each, after the batches — the only path that loads `modes/_fetch.md`.
+`deferred` URLs (`unknown-host` / `error` / orphaned rows) are chunked 3–4 per background fallback agent, after the batches — the only path that loads `modes/_fetch.md`.
 
 CV generation is never part of this pipeline.
 

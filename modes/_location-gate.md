@@ -5,7 +5,7 @@ Runs after `modes/_fetch.md` has saved a JD under `user/data/jds/{NUM}-*.md` and
 when a role can't work geographically, skip it with the evidence quoted.
 
 **Deterministic short-circuit first.** The auto-pipeline (via
-`lib/prep-jds.mjs`, or the solo-agent flow directly) calls
+`lib/prep-jds.mjs`, or the fallback-agent flow directly) calls
 `node lib/location-gate.mjs {NUM}` before this LLM gate runs. That script
 fires SKIP for any JD written outside `jd_languages`, for any JD whose
 `**Remote scope:** onsite:City` / `hybrid:City` header points at a country
